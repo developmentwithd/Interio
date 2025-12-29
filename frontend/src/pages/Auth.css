@@ -1,0 +1,285 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%); /* Subtle gradient background */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.auth-box {
+  background: #ffffff; /* White background */
+  padding: 2.5rem;
+  border-radius: 12px; /* Softer rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* More pronounced shadow */
+  width: 100%;
+  max-width: 420px; /* Slightly increased max-width */
+  border: 1px solid #e0e0e0; /* Subtle border */
+}
+
+.auth-box h2 {
+  text-align: center;
+  color: #2c3e50; /* Darker heading color */
+  margin-bottom: 2rem;
+  font-size: 2.2rem; /* Larger heading font size */
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 1.5rem; /* Increased margin-bottom */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.6rem; /* Slightly increased margin-bottom */
+  color: #34495e; /* Darker label color */
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid #c9d8e4; /* Lighter border color */
+  border-radius: 8px; /* Slightly more rounded input fields */
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4a90e2; /* Accent color for focus */
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.25); /* More visible focus shadow */
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%); /* Gradient background */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.auth-button:hover:not(:disabled) {
+  transform: translateY(-2px); /* Lift effect on hover */
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.auth-button:disabled {
+  background: #aab8c2; /* Greyer disabled state */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.error-message {
+  background-color: #ffe0b2; /* Lighter error background */
+  color: #d32f2f;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+  border: 1px solid #ef9a9a;
+}
+
+.success-message {
+  background-color: #c8e6c9;
+  color: #388e3c;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+  border: 1px solid #81c784;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.auth-link span {
+  color: #4a90e2;
+  cursor: pointer;
+  text-decoration: none; /* Removed underline */
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.auth-link span:hover {
+  color: #357abd;
+  text-decoration: underline; /* Underline only on hover */
+}
+
+@media (max-width: 600px) {
+  .auth-box {
+    padding: 1.8rem;
+    margin: 0 15px;
+  }
+
+  .auth-box h2 {
+    font-size: 1.8rem;
+  }
+
+  .auth-button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+.location-container {
+  margin-top: 15px;
+  background: linear-gradient(145deg, #f8f9fa, #ffffff);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.location-container:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.location-button {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.location-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.location-button:hover::before {
+  left: 100%;
+}
+
+.location-button:hover {
+  background: linear-gradient(135deg, #00a08b, #85b82d);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 176, 155, 0.3);
+}
+
+.location-button:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.location-display {
+  margin-top: 15px;
+  padding: 15px;
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  border-radius: 10px;
+  font-size: 14px;
+  border: 1px solid #e9ecef;
+  animation: fadeIn 0.5s ease;
+}
+
+.location-display p {
+  margin: 8px 0;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.location-display p::before {
+  content: '📍';
+  font-size: 16px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add a pulsing effect to the location button when active */
+.location-button:active {
+  transform: scale(0.98);
+}
+
+/* Add a loading state for the location button */
+.location-button.loading {
+  position: relative;
+  color: transparent;
+}
+
+.location-button.loading::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Add a success state for the location button */
+.location-button.success {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+}
+
+/* Add a map icon to the location button */
+.location-button::after {
+  content: '🗺️';
+  margin-left: 8px;
+  font-size: 16px;
+} 
